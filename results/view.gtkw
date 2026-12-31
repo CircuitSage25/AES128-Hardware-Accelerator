@@ -1,0 +1,25 @@
+[size] 1520 399
+[pos] 20 20
+*-15.68998258 118000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[timestart] 0
+[sst_width] 1
+[signals_width] 530
+[sst_expanded] 0
+@200
+-Stimulus
+@28
+bench.clk
+@28
+bench.reset
+@28
+bench.start
+@200
+-AES-128 output
+@22
+bench.round_number[3:0]
+@28
+bench.busy
+@28
+bench.done
+@22
+bench.ciphertext[127:0]

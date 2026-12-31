@@ -1,0 +1,2 @@
+RTL implementation of an AES-128 encryption accelerator in Verilog with functional verification using standard NIST test vectors.
+verilog aes128 aes hardware-accelerator rtl-design encryption nist systemverilog openssl yosys
