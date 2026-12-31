@@ -50,6 +50,20 @@ if __name__ == '__main__':
                 emit(start=int(k == 5), step=k, result=prev)
             emit(start=idx % 2, done=1, result=ct)
             prev = ct
-        emit(result=prev)
+        # Keep start asserted for two complete transactions. Even the last
+        # busy edge must ignore unrelated data. Test the stored output during
+        # a long idle gap and give reset priority over a simultaneous start.
+        for key, pt, ct in examples[:2]:
+            emit(start=1, key=key, block=pt, step=1, result=prev)
+            for k in range(2, 11):
+                emit(start=1, key='f'*32, block='a'*32, step=k, result=prev)
+            emit(start=1, key='f'*32, block='a'*32, done=1, result=ct)
+            prev = ct
+        for i in range(32):
+            emit(key=examples[i][0], block=examples[i][1], result=prev)
+        emit(reset=1, start=1, key=key, block=pt)
+        for _ in range(12):
+            emit()
     print('6 known answers and 128 deterministic OpenSSL comparisons')
     print('10 abort positions, busy-start rejection and consecutive requests')
+    print('Held start: 2 more completions, 32 idle clocks, reset priority and 12 quiet clocks')

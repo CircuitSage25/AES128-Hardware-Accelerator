@@ -1,5 +1,6 @@
 First block 00112233445566778899aabbccddeeff -> 69c4e0d86a7b0430d8cdb78070b4c55a
 6 known answers and 128 deterministic OpenSSL comparisons
 10 abort positions, busy-start rejection and consecutive requests
-PASS 1541 cycles, 134 output bits checked on every edge
+Held start: 2 more completions, 32 idle clocks, reset priority and 12 quiet clocks
+PASS 1607 cycles, 134 output bits checked on every edge
 PASS Icarus RTL, Verilator and synthesized netlist agree

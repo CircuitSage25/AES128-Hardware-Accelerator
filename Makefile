@@ -12,7 +12,7 @@ verify: sim verilator gate
 
 vectors:
 	@mkdir -p build
-	python3 scripts/reference.py $(TRACE) | tee build/workload.txt
+	python3 scripts/reference.py | tee build/workload.txt
 
 sim: vectors
 	iverilog -g2012 -s bench -o build/rtl $(RTL) $(TB)

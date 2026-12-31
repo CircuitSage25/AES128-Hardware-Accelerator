@@ -49,6 +49,8 @@ The first six expected blocks are fixed examples covering the FIPS 197 example, 
 
 The first result is available ten cycles after acceptance. Peak sustained throughput is 128 bits per eleven clocks. The testbench clock only sets the simulation time scale.
 
+The interface test holds `start` high for 22 clocks across two more blocks. It changes the inputs during busy cycles, checks the stored ciphertext for 32 idle clocks, then asserts reset with start and checks for 12 quiet clocks. The run covers 136 completed transactions across 134 distinct test cases.
+
 <details>
 <summary>Measured regression output</summary>
 
@@ -56,7 +58,8 @@ The first result is available ten cycles after acceptance. Peak sustained throug
 First block 00112233445566778899aabbccddeeff -> 69c4e0d86a7b0430d8cdb78070b4c55a
 6 known answers and 128 deterministic OpenSSL comparisons
 10 abort positions, busy-start rejection and consecutive requests
-PASS 1541 cycles, 134 output bits checked on every edge
+Held start: 2 more completions, 32 idle clocks, reset priority and 12 quiet clocks
+PASS 1607 cycles, 134 output bits checked on every edge
 PASS Icarus RTL, Verilator and synthesized netlist agree
 ```
 
